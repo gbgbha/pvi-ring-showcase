@@ -1,4 +1,4 @@
-[Overview](../) · [Ring](../pvi-hardware-design/) · [Imaging & human study](../pvi/) · [Digital twin](../pvi-s4l/) · **Machine learning**
+[Overview](../) · [Ring](../pvi-ring-prototype/) · [Imaging](../pvi-imaging/) · [Digital twin](../pvi-s4l/) · [DSP & human study](../pvi-dsp/) · **Machine learning**
 
 # pvi-ml: blood pressure from impedance images
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Input** | 5 consecutive beats of either 40 × 40 conductivity images or 32-channel complex bioimpedance, each with the first and second time derivatives of its low-pass part |
+| **Input** | 5 consecutive beats of either 40 × 40 conductivity images ([rasterized](../pvi-imaging/#rasterization) reconstructions) or 32-channel complex bioimpedance, each with the first and second time derivatives of its low-pass part ([pvi-dsp](../pvi-dsp/#stage-03-reconstruction-and-segmentation)) |
 | **Output** | The full BP waveform (50 points) or systolic/diastolic only |
 | **Model classes** | Linear regression (LR), MLP, CNN, CNN + BiLSTM + Transformer (CRT), CNN + BiLSTM + Samba (CRS) |
 | **Configurations** | 5 classes × 2 inputs × 2 outputs = 20 |
@@ -31,7 +31,7 @@ flowchart LR
     LZY -. reads through .-> RAW
 ```
 
-The file layout is described in [pvi](../pvi/#output).
+Each file is one subject and session from [pvi-dsp](../pvi-dsp/#output). Its quality masks define which windows of 5 clean beats are valid samples.
 
 ## Leakage-free partition
 
@@ -124,7 +124,7 @@ flowchart TD
 |---|---|
 | Significance of correlations with ≤ 5,000 points | Studentized permutation test (50,000 permutations); t-distribution above that |
 | Limits of agreement for skewed errors | 2.5th and 97.5th percentiles instead of mean ± 1.96 SD |
-| Data quality that doesn't over-trust short recordings | Lower Wilson bound on the fraction of clean beats (below) |
+| Data quality that doesn't over-trust short recordings | Lower Wilson bound on the fraction of beats that passed [quality assessment](../pvi-dsp/#stage-04-quality-assessment) (below) |
 | Distance between the train and test label distributions | Wasserstein-1 distance (fast approximation per epoch, exact at the end) |
 | Subgroup differences (sex) | Mann–Whitney U test |
 

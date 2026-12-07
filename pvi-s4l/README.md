@@ -1,12 +1,12 @@
-[Overview](../) · [Ring](../pvi-hardware-design/) · [Imaging & human study](../pvi/) · **Digital twin** · [Machine learning](../pvi-ml/)
+[Overview](../) · [Ring](../pvi-ring-prototype/) · [Imaging](../pvi-imaging/) · **Digital twin** · [DSP & human study](../pvi-dsp/) · [Machine learning](../pvi-ml/)
 
 # pvi-s4l: a digital twin of the finger, automated
 
-These are electro-quasistatic simulations of an anatomical finger (IT'IS *Fats* v3.1) wearing an 8- or 16-electrode ring at the proximal phalanx. They serve three purposes:
+These are electro-quasistatic simulations of an anatomical finger (IT'IS *Fats* v3.1) wearing a ring at the proximal phalanx. The electrodes are rectangular patches laid out like the [ring prototype](../pvi-ring-prototype/), with 8 or 16 of them, modeled as perfect conductors at 50 kHz. The simulations serve three purposes:
 
-1. Generate synthetic data with known ground truth for the imaging solver.
+1. Generate synthetic data with known ground truth for the [imaging solver](../pvi-imaging/).
 2. Show how current spreads through the finger.
-3. Work out which tissues the measured impedance comes from.
+3. Work out which tissues the measured impedance comes from, for the electrode pattern used in the [human study](../pvi-dsp/).
 
 ![Finger phantom and synthetic-data workflow](_figures/eqs_setup.png)
 
@@ -56,7 +56,7 @@ Simulations run: 2,400 for the synthetic dataset (skip-2 injection) and 160 for 
 **Approach:**
 
 1. Drive the artery conductivity in the twin with a waveform from a multiphysics BP model.
-2. Simulate the measurements and reconstruct them with the [pvi solver](../pvi/#imaging-library).
+2. Simulate the measurements (skip-2 injection, skip-1 measurement) and reconstruct them with the [pvi-imaging](../pvi-imaging/#inverse-solver) solver.
 3. Find the arteries without supervision, using the rank-1 SVD of the reconstruction.
 
 ```text
@@ -67,7 +67,7 @@ ROI = elements with the largest k
 
 ![Reconstruction of synthetic data with 8 and 16 electrodes](_figures/eqs_synthetic.png)
 
-Both rings recover the waveform with r² ≥ 0.998. Only the 16-electrode ring places the change at the two digital arteries.
+Both rings recover the waveform with r² ≥ 0.998. Only the 16-electrode ring places the change at the two digital arteries. The [quick-look stage](../pvi-dsp/#stage-00-quick-look) of the human-study pipeline uses the same idea to highlight the most pulsatile elements.
 
 ## Isopotential lines from screenshots
 
@@ -95,7 +95,7 @@ Both rings recover the waveform with r² ≥ 0.998. Only the 16-electrode ring p
 
 ## Where the signal comes from
 
-**Question:** which tissues does an injection–measurement pair actually "see"?
+**Question:** which tissues does an injection–measurement pair actually "see"? The three configurations analyzed here pair skip-2 injection with skip-1 measurement on 8 electrodes, the same pattern used in the [human study](../pvi-dsp/#human-study).
 
 **Approach:** combine the lead field (injection pair *p*) and the reciprocal field (measurement pair *q*) into a sensitivity map *S*. Dividing by the local admittivity γ gives the volume impedance density ψ, which sums over voxels to the measured impedance:
 
