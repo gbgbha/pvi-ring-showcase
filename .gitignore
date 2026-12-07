@@ -1,0 +1,32 @@
+# Figure-only showcase. Code, data and design files stay in the lab's private repos.
+# Strategy: ignore everything, then allow READMEs, folder placeholders and media.
+# You can copy the original code into these folders locally; git will not pick it up.
+
+# 1. Ignore everything, but keep descending into folders
+*
+!*/
+
+# 2. Text: this file, the top-level README and one README per sub-project
+!/.gitignore
+!/README.md
+!/*/README.md
+
+# 3. Placeholders that keep the original folder layout visible
+!**/.gitkeep
+
+# 4. Media, only inside _figures/ and _videos/
+!**/_figures/**/*.[pP][nN][gG]
+!**/_figures/**/*.[jJ][pP][gG]
+!**/_figures/**/*.[jJ][pP][eE][gG]
+!**/_figures/**/*.[gG][iI][fF]
+!**/_figures/**/*.[sS][vV][gG]
+!**/_figures/**/*.[wW][eE][bB][pP]
+!**/_videos/**/*.[mM][pP]4
+!**/_videos/**/*.[mM][oO][vV]
+!**/_videos/**/*.[wW][eE][bB][mM]
+!**/_videos/**/*.[gG][iI][fF]
+
+# 5. OS clutter, even inside media folders
+.DS_Store
+Thumbs.db
+desktop.ini
