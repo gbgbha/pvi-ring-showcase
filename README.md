@@ -1,11 +1,18 @@
 # A wearable smart ring for hemodynamic imaging and blood pressure monitoring
 
-**Gia-Bao Ha** · PhD in Electrical and Computer Engineering, University of Utah, 2026 · Advisor: Benjamin Sanchez Terrones
-
-The ring has 8 dry electrodes that measure 32 bioimpedance channels around the finger. A finite-element solver turns those measurements into conductivity images of the finger's cross-section, and deep networks estimate blood pressure from the image sequences.
+**Gia-Bao Ha** · PhD in Electrical and Computer Engineering, University of Utah, 2026 · Advisor: Benjamin Sanchez Terrones.
 
 > [!NOTE]
-> The code lives in the lab's private repositories. This repo walks through the project with its figures, along with the engineering problems I solved along the way. Each folder mirrors one of the original repos, but their code is not included.
+> This repo is a showcase of my PhD project, re-arranged in the order that matches the research chronology and the thesis narrative.
+> The repo walks through the project with its figures, along with the engineering problems I solved along the way. Each folder mirrors one of the original repos, but their code is not included. The code lives in the lab's private repositories.
+
+## Thesis abstract
+> Peripheral arterial disease (PAD) is an indicator of atherosclerosis and represents a global health crisis. Atherosclerotic plaques restrict blood flow to the limbs, leading to severe complications such as tissue damage and loss of function. Clinical imaging modalities provide high-fidelity visualization of the vasculature but are impractical for ambulatory use, while most wearable devices are limited to single-modality sensing and lack spatial information. Electrical bioimpedance (BioZ) can bridge this gap by enabling rapid spatial imaging sensitive to hemodynamic changes, while being compatible with wearable implementation. This dissertation presents a wearable ring with BioZ sensing for imaging blood flow and monitoring blood pressure (BP) at the finger arteries, a key biomarker in the development of PAD.
+>
+> The ring measures 32 BioZ channels at the finger's circumference. A custom-built imaging algorithm transforms the BioZ data to sequences of conductivity images of the finger's cross section, reflecting the underlying spatiotemporal hemodynamic fluctuations. Deep neural network models were trained to estimate blood pressure (BP) from the conductivity images, enabling continuous BP monitoring. The technology was validated on N = 96 healthy subjects, achieving $r^2$ of 0.82 and 0.83, mean absolute error of 4.70 and 3.44 mm Hg for systolic and diastolic BP estimation, respectively; and average root-mean-square error of 4.27 mm Hg for full BP waveform reconstruction.
+>
+> The end-to-end development of this technology represents the convergence of mathematics, engineering, machine learning, and medicine. The main contributions include:
+(1) a wearable ring with dry metal electrodes for low-impedance contact; (2) a coupled forward-inverse image reconstruction algorithm based on finite element method; (3) a dataset of synchronized BP and blood conductivity images; and (4) a multi-modal machine learning infrastructure for BP estimation. Collectively, these contributions advance the state of the art in wearable vascular monitoring, ultimately providing new clinical methods and a research framework for timely detection and management of PAD.
 
 ![Overview of the technology and scope of the project](_figures/tech_overview.png)
 
@@ -71,7 +78,7 @@ Most of these came from volume: 19 ring sizes, thousands of simulations and scre
 - G.-B. Ha et al. *SRL-EII: a modular and efficient numerical solver for electrical impedance imaging.* IEEE ISBI 2025. [doi:10.1109/ISBI60581.2025.10981051](https://doi.org/10.1109/ISBI60581.2025.10981051)
 - G.-B. Ha et al. *A wearable smart ring for measuring bioimpedance in the palmar digital arteries.* IEEE BSN 2024. [doi:10.1109/BSN63547.2024.10780710](https://doi.org/10.1109/BSN63547.2024.10780710)
 - G.-B. Ha et al. *Peripheral vascular impedance imaging of palmar digital arteries.* EIT 2023. [zenodo.org/records/8037618](https://zenodo.org/records/8037618)
-- G.-B. Ha. *A wearable smart ring for hemodynamic imaging and blood pressure monitoring.* PhD dissertation, University of Utah, 2026. <!-- TODO: add link -->
+- G.-B. Ha. *A wearable smart ring for hemodynamic imaging and blood pressure monitoring.* PhD dissertation, University of Utah, 2026. [Link](https://doi.org/10.13140/RG.2.2.22089.79207)
 
 ## Acknowledgments
 
